@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baasim Ahmed — Skills &amp; Experience</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'surface': '#111110',
+            'surface-container-low': '#151513',
+            'surface-container': '#181816',
+            'surface-container-high': '#20201D',
+            'bone': '#EEEDE8',
+            'on-bone': '#141413',
+            'on-bone-muted': '#5E5D58',
+            'primary': '#FF4D2E',
+            'on-primary': '#111110',
+            'on-surface': '#F5F4F0',
+            'on-surface-variant': '#8F8E89',
+            'outline-variant': '#2A2A27',
+            'success': '#4ADE80',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"Space Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['64px', { lineHeight: '66px', letterSpacing: '-2.2px', fontWeight: '700' }],
+            'display-lg-mobile': ['36px', { lineHeight: '40px', letterSpacing: '-1.1px', fontWeight: '700' }],
+            'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1.4px', fontWeight: '600' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.8px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.3px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '400' }],
+            'body-md': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '400' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    /* Reference Circular Cursor */
+    #ref-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(143, 142, 137, 0.8);
+      background-color: transparent;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate3d(-100px, -100px, 0);
+      transition: width 200ms cubic-bezier(0.2, 0, 0, 1), height 200ms cubic-bezier(0.2, 0, 0, 1), background-color 200ms ease, border-color 200ms ease, opacity 200ms ease;
+      will-change: transform;
+    }
+
+    #ref-cursor .cursor-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background-color: #FF4D2E;
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+
+    #ref-cursor .cursor-label {
+      position: absolute;
+      font-family: "Space Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 1.4px;
+      color: #111110;
+      font-weight: 700;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+
+    #ref-cursor.is-visible {
+      opacity: 1;
+    }
+
+    #ref-cursor.is-hovering {
+      width: 46px;
+      height: 46px;
+      border-color: #FF4D2E;
+      background-color: rgba(255, 77, 46, 0.08);
+    }
+
+    #ref-cursor.is-view {
+      width: 68px;
+      height: 68px;
+      border-color: #FF4D2E;
+      background-color: #FF4D2E;
+      box-shadow: 0 8px 28px rgba(255, 77, 46, 0.3);
+    }
+
+    #ref-cursor.is-view .cursor-dot {
+      opacity: 0;
+      transform: scale(0);
+    }
+
+    #ref-cursor.is-view .cursor-label {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    body.custom-cursor-active,
+    body.custom-cursor-active a,
+    body.custom-cursor-active button,
+    body.custom-cursor-active input,
+    body.custom-cursor-active textarea {
+      cursor: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #ref-cursor { display: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary/30 selection:text-on-surface">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navigation Bar (Shared App Shell) -->
+    <header class="sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
+        <!-- Diamond Logo + Wordmark -->
+        <a href="../portfolio-editorial/BaasimAhmedEditorial.html#home" class="inline-flex items-center gap-2.5 text-on-surface hover:text-primary transition-colors whitespace-nowrap">
+          <span class="inline-block w-2.5 h-2.5 bg-primary rotate-45 shrink-0" aria-hidden="true"></span>
+          <span class="font-display text-headline-sm font-semibold tracking-tight">Baasim Ahmed</span>
+        </a>
+
+        <!-- Center Navigation Links -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-8">
+          <a href="../portfolio-editorial/BaasimAhmedEditorial.html#home" class="nav-link font-body text-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">Home</a>
+          <a href="../portfolio-editorial/BaasimAhmedEditorial.html#about" class="nav-link font-body text-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">About</a>
+          <a href="#skills-section" class="nav-link font-body text-label-md text-on-surface transition-colors whitespace-nowrap">Skills</a>
+          <a href="../portfolio-editorial/BaasimAhmedEditorial.html#projects" class="nav-link font-body text-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">Projects</a>
+          <a href="#experience-section" class="nav-link font-body text-label-md text-on-surface transition-colors whitespace-nowrap">Experience</a>
+          <a href="../portfolio-editorial/BaasimAhmedEditorial.html#contact" class="nav-link font-body text-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">Contact</a>
+        </nav>
+
+        <!-- Right Pill Outline CTA -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="openResumeModal()"
+            class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-on-surface/40 text-on-surface font-body text-label-md hover:border-primary hover:text-primary transition-colors whitespace-nowrap"
+          >
+            <span>Download Resume</span>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            onclick="toggleMobileMenu()"
+            class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant text-on-surface hover:border-primary transition-colors"
+          >
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-outline-variant bg-surface-container">
+        <nav aria-label="Mobile Navigation" class="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-1">
+          <a href="../portfolio-editorial/BaasimAhmedEditorial.html#home" onclick="closeMobileMenu()" class="px-3 py-2 text-body-md text-on-surface-variant hover:text-on-surface">Home</a>
+          <a href="../portfolio-editorial/BaasimAhmedEditorial.html#about" onclick="closeMobileMenu()" class="px-3 py-2 text-body-md text-on-surface-variant hover:text-on-surface">About</a>
+          <a href="#skills-section" onclick="closeMobileMenu()" class="px-3 py-2 text-body-md text-on-surface hover:text-primary">Skills</a>
+          <a href="../portfolio-editorial/BaasimAhmedEditorial.html#projects" onclick="closeMobileMenu()" class="px-3 py-2 text-body-md text-on-surface-variant hover:text-on-surface">Projects</a>
+          <a href="#experience-section" onclick="closeMobileMenu()" class="px-3 py-2 text-body-md text-on-surface hover:text-primary">Experience</a>
+          <a href="../portfolio-editorial/BaasimAhmedEditorial.html#contact" onclick="closeMobileMenu()" class="px-3 py-2 text-body-md text-on-surface-variant hover:text-on-surface">Contact</a>
+          <button
+            type="button"
+            onclick="closeMobileMenu(); openResumeModal();"
+            class="mt-2 w-full px-5 py-2.5 rounded-full border border-on-surface/40 text-on-surface font-body text-label-md"
+          >
+            Download Resume
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- PAGE HEADER -->
+      <section class="max-w-6xl mx-auto px-6 pt-12 pb-16 md:pt-16 md:pb-20">
+        <div class="flex flex-col gap-6 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="../portfolio-editorial/BaasimAhmedEditorial.html" class="inline-flex items-center gap-1.5 font-mono text-mono-sm uppercase text-on-surface-variant hover:text-primary transition-colors">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_back</span>
+              <span>OVERVIEW</span>
+            </a>
+            <span class="font-mono text-mono-sm text-outline-variant">/</span>
+            <span class="font-mono text-mono-sm uppercase text-primary">CAPABILITIES &amp; LEADERSHIP</span>
+          </div>
+
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            Skills &amp; <span class="text-primary">Experience.</span>
+          </h1>
+
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            A focused breakdown of my programming foundation, AI &amp; ML areas of interest, and leadership roles across university organizations at REVA University.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 1: TECHNICAL SKILLS & FOCUS AREAS -->
+      <section id="skills-section" class="border-t border-outline-variant bg-surface-container-low">
+        <div class="max-w-6xl mx-auto px-6 py-20 md:py-24 flex flex-col gap-12">
+
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div class="flex flex-col gap-3 max-w-xl">
+              <span class="font-mono text-mono-sm uppercase text-primary">01 · TECHNICAL TOOLKIT</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+                Tools &amp; <span class="text-on-surface-variant">Technologies.</span>
+              </h2>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter skill categories">
+              <button type="button" onclick="filterSkills('all', this)" class="skill-filter px-4 py-2 rounded-full bg-primary text-on-primary font-mono text-mono-sm uppercase transition-colors">All</button>
+              <button type="button" onclick="filterSkills('core', this)" class="skill-filter px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant hover:border-on-surface hover:text-on-surface font-mono text-mono-sm uppercase transition-colors">Languages &amp; Web</button>
+              <button type="button" onclick="filterSkills('data', this)" class="skill-filter px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant hover:border-on-surface hover:text-on-surface font-mono text-mono-sm uppercase transition-colors">Database</button>
+              <button type="button" onclick="filterSkills('domains', this)" class="skill-filter px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant hover:border-on-surface hover:text-on-surface font-mono text-mono-sm uppercase transition-colors">AI &amp; Design</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+            <article data-skill-group="core" class="skill-card rounded-sm bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-6 h-full">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm uppercase text-primary">01 · PROGRAMMING</span>
+                  <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">terminal</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-on-surface">Core Languages</h3>
+                <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  Foundation in procedural and object-oriented problem solving, scripting, and building assistive vision prototypes.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-sm bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface">Python</span>
+                <span class="px-3 py-1.5 rounded-sm bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface">C</span>
+              </div>
+            </article>
+
+            <article data-skill-group="core" class="skill-card rounded-sm bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-6 h-full">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm uppercase text-primary">02 · WEB</span>
+                  <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">language</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-on-surface">Web Development</h3>
+                <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  Structuring responsive interfaces, interactive client-side behavior, and clean editorial layouts.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-sm bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface">HTML</span>
+                <span class="px-3 py-1.5 rounded-sm bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface">CSS</span>
+                <span class="px-3 py-1.5 rounded-sm bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface">JavaScript</span>
+              </div>
+            </article>
+
+            <article data-skill-group="data" class="skill-card rounded-sm bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-6 h-full">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm uppercase text-primary">03 · DATABASE</span>
+                  <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">database</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-on-surface">Relational Data</h3>
+                <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  Designing structured schemas and querying relational datasets to support application workflows.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-sm bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface">MySQL</span>
+              </div>
+            </article>
+
+            <article data-skill-group="domains" class="skill-card md:col-span-2 rounded-sm bg-surface-container border border-outline-variant p-6 flex flex-col justify-between gap-6 h-full">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm uppercase text-primary">04 · DOMAINS</span>
+                  <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">psychology</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-on-surface">Areas of Interest</h3>
+                <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  Specializing in Artificial Intelligence &amp; Machine Learning with an emphasis on computer vision, data analysis, and thoughtful UI/UX design.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 rounded-sm bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface">Artificial Intelligence</span>
+                <span class="px-3 py-1.5 rounded-sm bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface">Machine Learning</span>
+                <span class="px-3 py-1.5 rounded-sm bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface">Data Analysis</span>
+                <span class="px-3 py-1.5 rounded-sm bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface">Computer Vision</span>
+                <span class="px-3 py-1.5 rounded-sm bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface">UI/UX Design</span>
+              </div>
+            </article>
+
+            <!-- Editorial Bone Statement Card -->
+            <aside class="rounded-sm bg-bone text-on-bone p-6 flex flex-col justify-between gap-6 h-full">
+              <div class="flex flex-col gap-3">
+                <span class="font-mono text-mono-sm uppercase text-on-bone-muted">IN PRACTICE</span>
+                <p class="font-headline text-headline-sm text-on-bone text-pretty">
+                  Applied across interactive graphics tools, assistive computer vision, and collaborative web applications.
+                </p>
+              </div>
+              <a href="../portfolio-editorial/BaasimAhmedEditorial.html#projects" class="inline-flex items-center gap-1.5 font-mono text-mono-sm uppercase text-on-bone hover:text-primary transition-colors self-start">
+                <span>SEE PROJECTS</span>
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_outward</span>
+              </a>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: LEADERSHIP & ORGANIZATIONAL EXPERIENCE -->
+      <section id="experience-section" class="border-t border-outline-variant">
+        <div class="max-w-6xl mx-auto px-6 py-20 md:py-24 flex flex-col gap-12">
+          <div class="flex flex-col gap-3 max-w-2xl">
+            <span class="font-mono text-mono-sm uppercase text-primary">02 · LEADERSHIP &amp; CLUBS</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+              Organizational <span class="text-on-surface-variant">Experience.</span>
+            </h2>
+          </div>
+
+          <div class="flex flex-col border-t border-outline-variant">
+            <article class="py-8 border-b border-outline-variant grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
+              <div class="md:col-span-3 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm uppercase text-primary">AIFI · CURRENT</span>
+                <span class="font-mono text-mono-sm uppercase text-on-surface-variant">AI/ML CLUB</span>
+              </div>
+              <div class="md:col-span-4 flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">campaign</span>
+                <h3 class="font-headline text-headline-sm text-on-surface">Marketing Coordinator</h3>
+              </div>
+              <p class="md:col-span-5 font-body text-body-sm text-on-surface-variant text-pretty">
+                Currently contributing to marketing activities for the university's AI/ML club, helping communicate technical events and student initiatives.
+              </p>
+            </article>
+
+            <article class="py-8 border-b border-outline-variant grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
+              <div class="md:col-span-3 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm uppercase text-on-surface-variant">IEEE TEMS REVA</span>
+                <span class="font-mono text-mono-sm uppercase text-on-surface-variant">STUDENT BRANCH</span>
+              </div>
+              <div class="md:col-span-4 flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">event</span>
+                <h3 class="font-headline text-headline-sm text-on-surface">Head of Marketing &amp; Event Management</h3>
+              </div>
+              <p class="md:col-span-5 font-body text-body-sm text-on-surface-variant text-pretty">
+                Contributed to marketing and event planning and helped organize a student ideathon from outreach through execution.
+              </p>
+            </article>
+
+            <article class="py-8 border-b border-outline-variant grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
+              <div class="md:col-span-3 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm uppercase text-on-surface-variant">REVA STUDENT COUNCIL</span>
+                <span class="font-mono text-mono-sm uppercase text-on-surface-variant">UNIVERSITY</span>
+              </div>
+              <div class="md:col-span-4 flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">forum</span>
+                <h3 class="font-headline text-headline-sm text-on-surface">Volunteer</h3>
+              </div>
+              <p class="md:col-span-5 font-body text-body-sm text-on-surface-variant text-pretty">
+                Contributed to event management, marketing, and public relations across campus-wide student activities.
+              </p>
+            </article>
+
+            <article class="py-8 border-b border-outline-variant grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
+              <div class="md:col-span-3 flex flex-col gap-1">
+                <span class="font-mono text-mono-sm uppercase text-on-surface-variant">C-DEN</span>
+                <span class="font-mono text-mono-sm uppercase text-on-surface-variant">PRODUCTION &amp; FINANCE</span>
+              </div>
+              <div class="md:col-span-4 flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-primary shrink-0" aria-hidden="true">movie_edit</span>
+                <h3 class="font-headline text-headline-sm text-on-surface">Treasurer &amp; Assistant Production Head</h3>
+              </div>
+              <p class="md:col-span-5 font-body text-body-sm text-on-surface-variant text-pretty">
+                Involved in financial responsibilities and short-film production activities, balancing budgeting with creative execution.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: EDUCATION & NEXT STEP CTA -->
+      <section class="border-t border-outline-variant bg-surface-container-low">
+        <div class="max-w-6xl mx-auto px-6 py-20 md:py-24">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+            <div class="lg:col-span-7 rounded-sm bg-surface-container border border-outline-variant p-8 flex flex-col justify-between gap-6">
+              <div class="flex flex-col gap-3">
+                <span class="font-mono text-mono-sm uppercase text-primary">03 · EDUCATION</span>
+                <h2 class="font-headline text-headline-md text-on-surface">REVA University, Bengaluru</h2>
+                <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                  B.Tech in Computer Science and Engineering, specializing in Artificial Intelligence and Machine Learning.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-outline-variant">
+                <span class="font-mono text-mono-sm uppercase text-on-surface-variant">FOCUS: AI &amp; ML</span>
+                <span class="font-mono text-mono-sm text-outline-variant">·</span>
+                <span class="font-mono text-mono-sm uppercase text-on-surface-variant">BENGALURU, INDIA</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 rounded-sm bg-surface-container border border-outline-variant p-8 flex flex-col justify-between gap-6">
+              <div class="flex flex-col gap-3">
+                <span class="font-mono text-mono-sm uppercase text-primary">NEXT STEP</span>
+                <h2 class="font-headline text-headline-md text-on-surface">Open to internships &amp; collaborations.</h2>
+                <p class="font-body text-body-sm text-on-surface-variant text-pretty">
+                  Reach out to discuss software engineering, AI/ML projects, or student team collaborations.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <a href="../portfolio-editorial/BaasimAhmedEditorial.html#contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary text-on-primary font-body text-label-md font-semibold hover:bg-on-surface transition-colors">
+                  <span>Get in Touch</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span>
+                </a>
+                <a href="../portfolio-editorial/BaasimAhmedEditorial.html#projects" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-outline-variant text-on-surface font-body text-label-md hover:border-primary transition-colors">
+                  <span>View Projects</span>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Shared App Shell) -->
+    <footer class="border-t border-outline-variant bg-surface-container-low">
+      <div class="max-w-6xl mx-auto px-6 py-10 flex flex-col gap-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="flex flex-col gap-1">
+            <span class="font-display text-headline-sm text-on-surface">Baasim Ahmed.</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Designed with curiosity. Built with purpose.</span>
+          </div>
+
+          <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-6">
+            <a href="../portfolio-editorial/BaasimAhmedEditorial.html#home" class="font-body text-label-md text-on-surface-variant hover:text-on-surface">Home</a>
+            <a href="../portfolio-editorial/BaasimAhmedEditorial.html#about" class="font-body text-label-md text-on-surface-variant hover:text-on-surface">About</a>
+            <a href="#skills-section" class="font-body text-label-md text-on-surface hover:text-primary">Skills</a>
+            <a href="../portfolio-editorial/BaasimAhmedEditorial.html#projects" class="font-body text-label-md text-on-surface-variant hover:text-on-surface">Projects</a>
+            <a href="#experience-section" class="font-body text-label-md text-on-surface hover:text-primary">Experience</a>
+            <a href="../portfolio-editorial/BaasimAhmedEditorial.html#contact" class="font-body text-label-md text-on-surface-variant hover:text-on-surface">Contact</a>
+          </nav>
+
+          <div class="flex items-center gap-3">
+            <a href="https://github.com/mars-here-afk" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant text-on-surface-variant hover:border-primary hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+            </a>
+            <a href="https://www.linkedin.com/in/baasim-ahmed/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant text-on-surface-variant hover:border-primary hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">work</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="border-t border-outline-variant pt-6 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <span class="font-body text-body-sm text-on-surface-variant">&copy; 2026 Baasim Ahmed. All rights reserved.</span>
+          <span class="font-mono text-mono-sm uppercase text-on-surface-variant">REVA UNIVERSITY · BENGALURU, INDIA</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Resume Modal -->
+  <dialog id="resume-modal" aria-labelledby="resume-modal-title" class="rounded-sm bg-surface-container border border-outline-variant text-on-surface p-0 max-w-lg w-[calc(100%-2rem)] backdrop:bg-surface/85 backdrop:backdrop-blur-sm">
+    <header class="flex items-start justify-between gap-4 p-6 border-b border-outline-variant">
+      <div>
+        <span class="font-mono text-mono-sm uppercase text-primary">RESUME</span>
+        <h2 id="resume-modal-title" class="font-headline text-headline-md text-on-surface mt-1">Baasim Ahmed — Resume</h2>
+      </div>
+      <button type="button" aria-label="Close resume dialog" onclick="document.getElementById('resume-modal').close()" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant text-on-surface-variant hover:border-primary hover:text-on-surface">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-6 flex flex-col gap-3">
+      <p class="font-body text-body-md text-on-surface-variant">B.Tech Computer Science &amp; Engineering (AI &amp; ML) at REVA University, Bengaluru.</p>
+      <p class="font-body text-body-sm text-on-surface-variant">Connect your hosted PDF resume URL here when deploying, or reach out via LinkedIn to request the latest copy.</p>
+    </div>
+    <footer class="p-6 border-t border-outline-variant flex items-center justify-end">
+      <a href="https://www.linkedin.com/in/baasim-ahmed/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-primary text-on-primary font-body text-label-md font-semibold hover:bg-on-surface">
+        <span>Request on LinkedIn</span>
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_outward</span>
+      </a>
+    </footer>
+  </dialog>
+
+  <script>
+    function openResumeModal() {
+      document.getElementById("resume-modal").showModal();
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById("mobile-menu");
+      const btn = document.getElementById("mobile-menu-btn");
+      const isHidden = menu.classList.contains("hidden");
+      menu.classList.toggle("hidden", !isHidden);
+      btn.setAttribute("aria-expanded", isHidden ? "true" : "false");
+    }
+
+    function closeMobileMenu() {
+      document.getElementById("mobile-menu").classList.add("hidden");
+      document.getElementById("mobile-menu-btn").setAttribute("aria-expanded", "false");
+    }
+
+    function filterSkills(group, activeBtn) {
+      const buttons = document.querySelectorAll(".skill-filter");
+      buttons.forEach(function (btn) {
+        const isActive = btn === activeBtn;
+        btn.classList.toggle("bg-primary", isActive);
+        btn.classList.toggle("text-on-primary", isActive);
+        btn.classList.toggle("border", !isActive);
+        btn.classList.toggle("border-outline-variant", !isActive);
+        btn.classList.toggle("text-on-surface-variant", !isActive);
+      });
+
+      const cards = document.querySelectorAll(".skill-card");
+      cards.forEach(function (card) {
+        const matches = group === "all" || card.getAttribute("data-skill-group") === group;
+        card.classList.toggle("hidden", !matches);
+      });
+    }
+
+    // Reference Circular Cursor
+    (function () {
+      const isFinePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      const isReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!isFinePointer || isReducedMotion || "ontouchstart" in window) return;
+
+      const cursor = document.createElement("div");
+      cursor.id = "ref-cursor";
+      cursor.setAttribute("aria-hidden", "true");
+      cursor.innerHTML = '<span class="cursor-dot"></span><span class="cursor-label">VIEW</span>';
+      document.body.appendChild(cursor);
+
+      let targetX = -100, targetY = -100;
+      let currentX = -100, currentY = -100;
+      let hasMoved = false;
+      let rafId = null;
+
+      function tick() {
+        currentX += (targetX - currentX) * 0.16;
+        currentY += (targetY - currentY) * 0.16;
+        const offset = cursor.classList.contains("is-view") ? 34 : (cursor.classList.contains("is-hovering") ? 23 : 17);
+        cursor.style.transform = "translate3d(" + (currentX - offset) + "px, " + (currentY - offset) + "px, 0)";
+        rafId = window.requestAnimationFrame(tick);
+      }
+
+      document.addEventListener("mousemove", function (e) {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (!hasMoved) {
+          hasMoved = true;
+          currentX = targetX;
+          currentY = targetY;
+          document.body.classList.add("custom-cursor-active");
+          cursor.classList.add("is-visible");
+          if (!rafId) rafId = window.requestAnimationFrame(tick);
+        }
+      }, { passive: true });
+
+      document.addEventListener("mouseleave", function () { cursor.classList.remove("is-visible"); });
+      document.addEventListener("mouseenter", function () { if (hasMoved) cursor.classList.add("is-visible"); });
+
+      document.addEventListener("mouseover", function (e) {
+        if (!e.target) return;
+        if (e.target.closest("[data-cursor='view']")) {
+          cursor.classList.add("is-view");
+          cursor.classList.remove("is-hovering");
+        } else if (e.target.closest("a, button, input, textarea")) {
+          cursor.classList.add("is-hovering");
+          cursor.classList.remove("is-view");
+        }
+      });
+
+      document.addEventListener("mouseout", function (e) {
+        if (!e.target) return;
+        if (e.target.closest("[data-cursor='view']")) cursor.classList.remove("is-view");
+        if (e.target.closest("a, button, input, textarea")) cursor.classList.remove("is-hovering");
+      });
+    })();
+  </script>
+</body>
+</html>

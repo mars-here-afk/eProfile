@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #111110;
+  --color-surface-container-low: #151513;
+  --color-surface-container: #181816;
+  --color-surface-container-high: #20201D;
+  --color-bone: #EEEDE8;
+  --color-on-bone: #141413;
+  --color-on-bone-muted: #5E5D58;
+  --color-primary: #FF4D2E;
+  --color-on-primary: #111110;
+  --color-on-surface: #F5F4F0;
+  --color-on-surface-variant: #8F8E89;
+  --color-outline-variant: #2A2A27;
+  --color-success: #4ADE80;
+
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-headline: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "Space Mono", monospace;
+}
+
+@layer utilities {
+  .text-display-lg {
+    font-size: 64px;
+    line-height: 66px;
+    letter-spacing: -2.2px;
+    font-weight: 700;
+  }
+  .text-display-lg-mobile {
+    font-size: 36px;
+    line-height: 40px;
+    letter-spacing: -1.1px;
+    font-weight: 700;
+  }
+  .text-headline-lg {
+    font-size: 44px;
+    line-height: 48px;
+    letter-spacing: -1.4px;
+    font-weight: 600;
+  }
+  .text-headline-lg-mobile {
+    font-size: 28px;
+    line-height: 32px;
+    letter-spacing: -0.8px;
+    font-weight: 600;
+  }
+  .text-headline-md {
+    font-size: 24px;
+    line-height: 30px;
+    letter-spacing: -0.5px;
+    font-weight: 600;
+  }
+  .text-headline-sm {
+    font-size: 18px;
+    line-height: 24px;
+    letter-spacing: -0.3px;
+    font-weight: 600;
+  }
+  .text-body-lg {
+    font-size: 18px;
+    line-height: 28px;
+    letter-spacing: -0.1px;
+    font-weight: 400;
+  }
+  .text-body-md {
+    font-size: 16px;
+    line-height: 25px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-body-sm {
+    font-size: 14px;
+    line-height: 21px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-label-md {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    font-weight: 500;
+  }
+  .text-mono-sm {
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: 1.2px;
+    font-weight: 400;
+  }
+}
+
+/* Reference Circular Cursor (Ring + Center Vermilion Dot, morphing to Solid VIEW circle on cards) */
+#ref-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(143, 142, 137, 0.8);
+  background-color: transparent;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate3d(-100px, -100px, 0);
+  transition:
+    width 200ms cubic-bezier(0.2, 0, 0, 1),
+    height 200ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    opacity 200ms ease;
+  will-change: transform;
+}
+
+#ref-cursor .cursor-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background-color: #FF4D2E;
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+#ref-cursor .cursor-label {
+  position: absolute;
+  font-family: "Space Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  color: #111110;
+  font-weight: 700;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+#ref-cursor.is-visible {
+  opacity: 1;
+}
+
+#ref-cursor.is-hovering {
+  width: 46px;
+  height: 46px;
+  border-color: #FF4D2E;
+  background-color: rgba(255, 77, 46, 0.08);
+}
+
+#ref-cursor.is-view {
+  width: 68px;
+  height: 68px;
+  border-color: #FF4D2E;
+  background-color: #FF4D2E;
+  box-shadow: 0 8px 28px rgba(255, 77, 46, 0.3);
+}
+
+#ref-cursor.is-view .cursor-dot {
+  opacity: 0;
+  transform: scale(0);
+}
+
+#ref-cursor.is-view .cursor-label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+body.custom-cursor-active,
+body.custom-cursor-active a,
+body.custom-cursor-active button,
+body.custom-cursor-active input,
+body.custom-cursor-active textarea {
+  cursor: none !important;
+}
+
+/* Native dialog backdrop styling */
+dialog::backdrop {
+  background: rgba(17, 17, 16, 0.85);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ref-cursor {
+    display: none;
+  }
+}

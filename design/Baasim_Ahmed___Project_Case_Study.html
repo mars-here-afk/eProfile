@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Baasim Ahmed — Project Case Study</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'surface': '#111110',
+            'surface-container-low': '#151513',
+            'surface-container': '#181816',
+            'surface-container-high': '#20201D',
+            'bone': '#EEEDE8',
+            'on-bone': '#141413',
+            'on-bone-muted': '#5E5D58',
+            'primary': '#FF4D2E',
+            'on-primary': '#111110',
+            'on-surface': '#F5F4F0',
+            'on-surface-variant': '#8F8E89',
+            'outline-variant': '#2A2A27',
+            'success': '#4ADE80',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"Space Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['64px', { lineHeight: '66px', letterSpacing: '-2.2px', fontWeight: '700' }],
+            'display-lg-mobile': ['36px', { lineHeight: '40px', letterSpacing: '-1.1px', fontWeight: '700' }],
+            'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1.4px', fontWeight: '600' }],
+            'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.8px', fontWeight: '600' }],
+            'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '600' }],
+            'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.3px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '400' }],
+            'body-md': ['16px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '1.2px', fontWeight: '400' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    #ref-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(143, 142, 137, 0.8);
+      background-color: transparent;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate3d(-100px, -100px, 0);
+      transition: width 200ms cubic-bezier(0.2, 0, 0, 1), height 200ms cubic-bezier(0.2, 0, 0, 1), background-color 200ms ease, border-color 200ms ease, opacity 200ms ease;
+      will-change: transform;
+    }
+
+    #ref-cursor .cursor-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background-color: #FF4D2E;
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+
+    #ref-cursor .cursor-label {
+      position: absolute;
+      font-family: "Space Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 1.4px;
+      color: #111110;
+      font-weight: 700;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+
+    #ref-cursor.is-visible { opacity: 1; }
+    #ref-cursor.is-hovering {
+      width: 46px;
+      height: 46px;
+      border-color: #FF4D2E;
+      background-color: rgba(255, 77, 46, 0.08);
+    }
+    #ref-cursor.is-view {
+      width: 68px;
+      height: 68px;
+      border-color: #FF4D2E;
+      background-color: #FF4D2E;
+      box-shadow: 0 8px 28px rgba(255, 77, 46, 0.3);
+    }
+    #ref-cursor.is-view .cursor-dot { opacity: 0; transform: scale(0); }
+    #ref-cursor.is-view .cursor-label { opacity: 1; transform: scale(1); }
+
+    body.custom-cursor-active,
+    body.custom-cursor-active a,
+    body.custom-cursor-active button,
+    body.custom-cursor-active input,
+    body.custom-cursor-active textarea {
+      cursor: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #ref-cursor { display: none; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary/30 selection:text-on-surface">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navigation Bar (Shared App Shell) -->
+    <header class="sticky top-0 z-40 bg-surface/90 backdrop-blur-md border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
+        <a href="../portfolio-editorial/BaasimAhmedEditorial.html#home" class="inline-flex items-center gap-2.5 text-on-surface hover:text-primary transition-colors whitespace-nowrap">
+          <span class="inline-block w-2.5 h-2.5 bg-primary rotate-45 shrink-0" aria-hidden="true"></span>
+          <span class="font-display text-headline-sm font-semibold tracking-tight">Baasim Ahmed</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-8">
+          <a href="../portfolio-editorial/BaasimAhmedEditorial.html#home" class="nav-link font-body text-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">Home</a>
+          <a href="../portfolio-editorial/BaasimAhmedEditorial.html#about" class="nav-link font-body text-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">About</a>
+          <a href="../skills-experience/SkillsAndExperience.html" class="nav-link font-body text-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">Skills</a>
+          <a href="../portfolio-editorial/BaasimAhmedEditorial.html#projects" class="nav-link font-body text-label-md text-on-surface transition-colors whitespace-nowrap">Projects</a>
+          <a href="../skills-experience/SkillsAndExperience.html#experience-section" class="nav-link font-body text-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">Experience</a>
+          <a href="../portfolio-editorial/BaasimAhmedEditorial.html#contact" class="nav-link font-body text-label-md text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            onclick="openResumeModal()"
+            class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-on-surface/40 text-on-surface font-body text-label-md hover:border-primary hover:text-primary transition-colors whitespace-nowrap"
+          >
+            <span>Download Resume</span>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            onclick="toggleMobileMenu()"
+            class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant text-on-surface hover:border-primary transition-colors"
+          >
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-outline-variant bg-surface-container">
+        <nav aria-label="Mobile Navigation" class="max-w-6xl mx-auto px-6 py-4 flex flex-col gap-1">
+          <a href="../portfolio-editorial/BaasimAhmedEditorial.html#home" onclick="closeMobileMenu()" class="px-3 py-2 text-body-md text-on-surface-variant hover:text-on-surface">Home</a>
+          <a href="../portfolio-editorial/BaasimAhmedEditorial.html#about" onclick="closeMobileMenu()" class="px-3 py-2 text-body-md text-on-surface-variant hover:text-on-surface">About</a>
+          <a href="../skills-experience/SkillsAndExperience.html" onclick="closeMobileMenu()" class="px-3 py-2 text-body-md text-on-surface-variant hover:text-on-surface">Skills</a>
+          <a href="../portfolio-editorial/BaasimAhmedEditorial.html#projects" onclick="closeMobileMenu()" class="px-3 py-2 text-body-md text-on-surface hover:text-primary">Projects</a>
+          <a href="../skills-experience/SkillsAndExperience.html#experience-section" onclick="closeMobileMenu()" class="px-3 py-2 text-body-md text-on-surface-variant hover:text-on-surface">Experience</a>
+          <a href="../portfolio-editorial/BaasimAhmedEditorial.html#contact" onclick="closeMobileMenu()" class="px-3 py-2 text-body-md text-on-surface-variant hover:text-on-surface">Contact</a>
+          <button
+            type="button"
+            onclick="closeMobileMenu(); openResumeModal();"
+            class="mt-2 w-full px-5 py-2.5 rounded-full border border-on-surface/40 text-on-surface font-body text-label-md"
+          >
+            Download Resume
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- CONTEXTUAL HEADER & CASE STUDY SWITCHER -->
+      <section class="max-w-6xl mx-auto px-6 pt-12 pb-14 md:pt-16 md:pb-16">
+        <div class="flex flex-col gap-8">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <a href="../portfolio-editorial/BaasimAhmedEditorial.html#projects" class="inline-flex items-center gap-2 font-mono text-mono-sm uppercase text-on-surface-variant hover:text-primary transition-colors">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+              <span>BACK TO PROJECTS</span>
+            </a>
+
+            <!-- Switcher between verified case studies -->
+            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Select project case study">
+              <button type="button" onclick="selectCaseStudy('assistive', this)" class="cs-tab px-4 py-2 rounded-full bg-primary text-on-primary font-mono text-mono-sm uppercase transition-colors">Assistive Navigation</button>
+              <button type="button" onclick="selectCaseStudy('editor', this)" class="cs-tab px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant hover:border-on-surface hover:text-on-surface font-mono text-mono-sm uppercase transition-colors">2D Graphic Editor</button>
+              <button type="button" onclick="selectCaseStudy('blog', this)" class="cs-tab px-4 py-2 rounded-full border border-outline-variant text-on-surface-variant hover:border-on-surface hover:text-on-surface font-mono text-mono-sm uppercase transition-colors">Mini Blog App</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+            <div class="lg:col-span-7 flex flex-col gap-5">
+              <span id="cs-category" class="font-mono text-mono-sm uppercase text-primary">ASSISTIVE AI &amp; VISION · CASE STUDY</span>
+              <h1 id="cs-title" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+                AI-Powered Assistive Navigation System
+              </h1>
+              <p id="cs-summary" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                A Python-based assistive vision project exploring object and hazard detection to help visually impaired individuals navigate their surroundings safely with voice-based guidance.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a id="cs-github-btn" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-on-primary font-body text-label-md font-semibold hover:bg-on-surface transition-colors">
+                  <span>View Repository on GitHub</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span>
+                </a>
+                <a id="cs-contact-btn" href="../portfolio-editorial/BaasimAhmedEditorial.html#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-outline-variant text-on-surface font-body text-label-md hover:border-primary transition-colors">
+                  <span>Discuss This Project</span>
+                  <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">arrow_outward</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Schematic Visual Preview -->
+            <div class="lg:col-span-5 rounded-sm bg-surface-container border border-outline-variant p-8 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm uppercase text-on-surface-variant">SYSTEM SCHEMATIC</span>
+                <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+              </div>
+              <div id="cs-visual" class="h-44 bg-surface-container-low border border-outline-variant flex items-center justify-center p-6">
+                <svg viewBox="0 0 240 120" class="w-full max-w-[220px] h-full" role="img" aria-label="Assistive vision schematic">
+                  <rect x="36" y="18" width="168" height="84" fill="none" stroke="#2A2A27" stroke-width="1.5" />
+                  <rect x="56" y="34" width="48" height="48" fill="none" stroke="#FF4D2E" stroke-width="1.5" stroke-dasharray="4 3" />
+                  <circle cx="154" cy="58" r="20" fill="none" stroke="#F5F4F0" stroke-width="1.5" />
+                  <circle cx="154" cy="58" r="4" fill="#FF4D2E" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- METADATA STRIP -->
+      <section class="border-t border-outline-variant bg-surface-container-low">
+        <div class="max-w-6xl mx-auto px-6 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-mono-sm uppercase text-on-surface-variant">DISCIPLINE</span>
+            <span id="cs-meta-discipline" class="font-headline text-headline-sm text-on-surface">Computer Vision &amp; Assistive AI</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-mono-sm uppercase text-on-surface-variant">TECHNOLOGIES</span>
+            <span id="cs-meta-stack" class="font-headline text-headline-sm text-on-surface">Python · Computer Vision</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-mono-sm uppercase text-on-surface-variant">CONTEXT</span>
+            <span id="cs-meta-context" class="font-headline text-headline-sm text-on-surface">REVA University · AI &amp; ML</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROBLEM & OBJECTIVE (EDITORIAL SPLIT + BONE PANEL) -->
+      <section class="border-t border-outline-variant">
+        <div class="max-w-6xl mx-auto px-6 py-20 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+          <div class="lg:col-span-6 flex flex-col gap-6">
+            <span class="font-mono text-mono-sm uppercase text-primary">01 · THE CHALLENGE</span>
+            <h2 id="cs-problem-heading" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              Navigating everyday obstacles <span class="text-on-surface-variant">safely.</span>
+            </h2>
+            <p id="cs-problem-body" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Unmarked elevation changes and surface hazards—such as stairs and potholes—present immediate safety risks for visually impaired individuals navigating unfamiliar or dynamic environments.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6 bg-bone text-on-bone p-8 md:p-10 flex flex-col justify-between gap-8 rounded-sm">
+            <div class="flex flex-col gap-4">
+              <span class="font-mono text-mono-sm uppercase text-on-bone-muted">02 · DESIGN &amp; ENGINEERING GOAL</span>
+              <p id="cs-goal-quote" class="font-headline text-headline-md text-on-bone text-pretty">
+                “Combine visual obstacle detection with immediate voice-based assistance so users receive clear, actionable awareness without needing to look at a screen.”
+              </p>
+            </div>
+            <span id="cs-goal-footer" class="font-mono text-mono-sm uppercase text-on-bone-muted">
+              ASSISTIVE NAVIGATION · PYTHON &amp; VOICE FEEDBACK
+            </span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ARCHITECTURE & KEY CONTRIBUTIONS -->
+      <section class="border-t border-outline-variant bg-surface-container-low">
+        <div class="max-w-6xl mx-auto px-6 py-20 md:py-24 flex flex-col gap-12">
+          <div class="flex flex-col gap-3 max-w-2xl">
+            <span class="font-mono text-mono-sm uppercase text-primary">03 · IMPLEMENTATION</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">
+              Key <span class="text-on-surface-variant">Capabilities.</span>
+            </h2>
+          </div>
+
+          <div id="cs-rows" class="flex flex-col border-t border-outline-variant">
+            <article class="py-7 border-b border-outline-variant grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
+              <span class="md:col-span-3 font-mono text-mono-sm uppercase text-primary">01 · DETECTION</span>
+              <h3 class="md:col-span-4 font-headline text-headline-sm text-on-surface">Obstacle &amp; Hazard Focus</h3>
+              <p class="md:col-span-5 font-body text-body-sm text-on-surface-variant text-pretty">
+                Focused on identifying everyday navigation hazards including stairs, potholes, and surrounding objects in real time.
+              </p>
+            </article>
+
+            <article class="py-7 border-b border-outline-variant grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
+              <span class="md:col-span-3 font-mono text-mono-sm uppercase text-on-surface-variant">02 · FEEDBACK</span>
+              <h3 class="md:col-span-4 font-headline text-headline-sm text-on-surface">Voice-Based Assistance</h3>
+              <p class="md:col-span-5 font-body text-body-sm text-on-surface-variant text-pretty">
+                Integrated spoken audio cues to communicate detected obstacles clearly while keeping the user's hands and attention free.
+              </p>
+            </article>
+
+            <article class="py-7 border-b border-outline-variant grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
+              <span class="md:col-span-3 font-mono text-mono-sm uppercase text-on-surface-variant">03 · FOUNDATION</span>
+              <h3 class="md:col-span-4 font-headline text-headline-sm text-on-surface">Python &amp; Vision Pipeline</h3>
+              <p class="md:col-span-5 font-body text-body-sm text-on-surface-variant text-pretty">
+                Built in Python to experiment with computer vision workflows and practical accessibility-oriented software design.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer (Shared App Shell) -->
+    <footer class="border-t border-outline-variant bg-surface-container-low">
+      <div class="max-w-6xl mx-auto px-6 py-10 flex flex-col gap-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="flex flex-col gap-1">
+            <span class="font-display text-headline-sm text-on-surface">Baasim Ahmed.</span>
+            <span class="font-body text-body-sm text-on-surface-variant">Designed with curiosity. Built with purpose.</span>
+          </div>
+
+          <nav aria-label="Footer Navigation" class="flex flex-wrap items-center gap-6">
+            <a href="../portfolio-editorial/BaasimAhmedEditorial.html#home" class="font-body text-label-md text-on-surface-variant hover:text-on-surface">Home</a>
+            <a href="../portfolio-editorial/BaasimAhmedEditorial.html#about" class="font-body text-label-md text-on-surface-variant hover:text-on-surface">About</a>
+            <a href="../skills-experience/SkillsAndExperience.html" class="font-body text-label-md text-on-surface-variant hover:text-on-surface">Skills</a>
+            <a href="../portfolio-editorial/BaasimAhmedEditorial.html#projects" class="font-body text-label-md text-on-surface hover:text-primary">Projects</a>
+            <a href="../skills-experience/SkillsAndExperience.html#experience-section" class="font-body text-label-md text-on-surface-variant hover:text-on-surface">Experience</a>
+            <a href="../portfolio-editorial/BaasimAhmedEditorial.html#contact" class="font-body text-label-md text-on-surface-variant hover:text-on-surface">Contact</a>
+          </nav>
+
+          <div class="flex items-center gap-3">
+            <a href="https://github.com/mars-here-afk" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant text-on-surface-variant hover:border-primary hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span>
+            </a>
+            <a href="https://www.linkedin.com/in/baasim-ahmed/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant text-on-surface-variant hover:border-primary hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">work</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="border-t border-outline-variant pt-6 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <span class="font-body text-body-sm text-on-surface-variant">&copy; 2026 Baasim Ahmed. All rights reserved.</span>
+          <span class="font-mono text-mono-sm uppercase text-on-surface-variant">REVA UNIVERSITY · BENGALURU, INDIA</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Resume Modal -->
+  <dialog id="resume-modal" aria-labelledby="resume-modal-title" class="rounded-sm bg-surface-container border border-outline-variant text-on-surface p-0 max-w-lg w-[calc(100%-2rem)] backdrop:bg-surface/85 backdrop:backdrop-blur-sm">
+    <header class="flex items-start justify-between gap-4 p-6 border-b border-outline-variant">
+      <div>
+        <span class="font-mono text-mono-sm uppercase text-primary">RESUME</span>
+        <h2 id="resume-modal-title" class="font-headline text-headline-md text-on-surface mt-1">Baasim Ahmed — Resume</h2>
+      </div>
+      <button type="button" aria-label="Close resume dialog" onclick="document.getElementById('resume-modal').close()" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant text-on-surface-variant hover:border-primary hover:text-on-surface">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-6 flex flex-col gap-3">
+      <p class="font-body text-body-md text-on-surface-variant">B.Tech Computer Science &amp; Engineering (AI &amp; ML) at REVA University, Bengaluru.</p>
+      <p class="font-body text-body-sm text-on-surface-variant">Connect your hosted PDF resume URL here when deploying, or reach out via LinkedIn to request the latest copy.</p>
+    </div>
+    <footer class="p-6 border-t border-outline-variant flex items-center justify-end">
+      <a href="https://www.linkedin.com/in/baasim-ahmed/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full bg-primary text-on-primary font-body text-label-md font-semibold hover:bg-on-surface">
+        <span>Request on LinkedIn</span>
+        <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_outward</span>
+      </a>
+    </footer>
+  </dialog>
+
+  <script>
+    const CASE_STUDIES = {
+      assistive: {
+        category: "ASSISTIVE AI & VISION · CASE STUDY",
+        title: "AI-Powered Assistive Navigation System",
+        summary: "A Python-based assistive vision project exploring object and hazard detection to help visually impaired individuals navigate their surroundings safely with voice-based guidance.",
+        github: null,
+        discipline: "Computer Vision & Assistive AI",
+        stack: "Python · Computer Vision",
+        context: "REVA University · AI & ML",
+        problemHeading: 'Navigating everyday obstacles <span class="text-on-surface-variant">safely.</span>',
+        problemBody: "Unmarked elevation changes and surface hazards—such as stairs and potholes—present immediate safety risks for visually impaired individuals navigating unfamiliar or dynamic environments.",
+        goalQuote: "“Combine visual obstacle detection with immediate voice-based assistance so users receive clear, actionable awareness without needing to look at a screen.”",
+        goalFooter: "ASSISTIVE NAVIGATION · PYTHON & VOICE FEEDBACK",
+        visual: '<svg viewBox="0 0 240 120" class="w-full max-w-[220px] h-full" role="img" aria-label="Assistive vision schematic"><rect x="36" y="18" width="168" height="84" fill="none" stroke="#2A2A27" stroke-width="1.5" /><rect x="56" y="34" width="48" height="48" fill="none" stroke="#FF4D2E" stroke-width="1.5" stroke-dasharray="4 3" /><circle cx="154" cy="58" r="20" fill="none" stroke="#F5F4F0" stroke-width="1.5" /><circle cx="154" cy="58" r="4" fill="#FF4D2E" /></svg>',
+        rows: [
+          { num: "01 · DETECTION", title: "Obstacle & Hazard Focus", body: "Focused on identifying everyday navigation hazards including stairs, potholes, and surrounding objects in real time." },
+          { num: "02 · FEEDBACK", title: "Voice-Based Assistance", body: "Integrated spoken audio cues to communicate detected obstacles clearly while keeping the user's hands and attention free." },
+          { num: "03 · FOUNDATION", title: "Python & Vision Pipeline", body: "Built in Python to experiment with computer vision workflows and practical accessibility-oriented software design." }
+        ]
+      },
+      editor: {
+        category: "GRAPHICS & CANVAS · CASE STUDY",
+        title: "2D Graphic Editor",
+        summary: "A graphics editor that allows users to draw lines, rectangles, triangles, and circles while supporting displaying, modifying, and deleting objects directly on the canvas.",
+        github: "https://github.com/mars-here-afk/2D-Graphic-Editor",
+        discipline: "Interactive Graphics & Canvas",
+        stack: "2D Primitives · Object Manipulation",
+        context: "Open Source · GitHub Repository",
+        problemHeading: 'Direct manipulation of <span class="text-on-surface-variant">2D geometry.</span>',
+        problemBody: "Building a responsive drawing workspace requires cleanly managing geometric primitives so users can create, inspect, update, and remove shapes without losing state.",
+        goalQuote: "“Provide an intuitive 2D canvas where fundamental shapes—lines, rectangles, triangles, and circles—can be drawn, modified, and deleted seamlessly.”",
+        goalFooter: "2D GRAPHIC EDITOR · GITHUB.COM/MARS-HERE-AFK",
+        visual: '<svg viewBox="0 0 320 120" class="w-full max-w-xs h-full" role="img" aria-label="2D Graphic Editor geometric primitives"><rect x="28" y="24" width="66" height="66" fill="none" stroke="#F5F4F0" stroke-width="1.75" /><circle cx="160" cy="57" r="32" fill="#FF4D2E" fill-opacity="0.14" stroke="#FF4D2E" stroke-width="1.75" /><polygon points="248,24 290,90 206,90" fill="none" stroke="#8F8E89" stroke-width="1.75" /></svg>',
+        rows: [
+          { num: "01 · PRIMITIVES", title: "Shape Creation", body: "Implemented drawing support for core 2D primitives including lines, rectangles, triangles, and circles." },
+          { num: "02 · INTERACTION", title: "Display & Modification", body: "Added interactive support for displaying active objects and modifying their properties on the canvas." },
+          { num: "03 · LIFECYCLE", title: "Object Deletion", body: "Supported clean removal of selected objects from the canvas state." }
+        ]
+      },
+      blog: {
+        category: "TEAM APPLICATION · CASE STUDY",
+        title: "Mini Blog Application",
+        summary: "A team-based application development project involving application design, feature development, and collaborative engineering workflows.",
+        github: null,
+        discipline: "Application Design & Teamwork",
+        stack: "Full-Stack Workflow · Collaboration",
+        context: "Team Project · Application Development",
+        problemHeading: 'Coordinating design and <span class="text-on-surface-variant">team delivery.</span>',
+        problemBody: "Delivering a cohesive publishing application as a team requires aligning on UI structure, feature scope, and shared development practices.",
+        goalQuote: "“Design and build a clean mini blog experience through structured team collaboration and shared ownership.”",
+        goalFooter: "MINI BLOG APPLICATION · TEAM DEVELOPMENT",
+        visual: '<svg viewBox="0 0 240 120" class="w-full max-w-[220px] h-full" role="img" aria-label="Mini Blog Application layout"><rect x="44" y="20" width="152" height="80" rx="4" fill="none" stroke="#8F8E89" stroke-width="1.5" /><line x1="64" y1="42" x2="148" y2="42" stroke="#F5F4F0" stroke-width="2" /><line x1="64" y1="58" x2="176" y2="58" stroke="#8F8E89" stroke-width="1.5" /><line x1="64" y1="74" x2="128" y2="74" stroke="#FF4D2E" stroke-width="1.5" /></svg>',
+        rows: [
+          { num: "01 · DESIGN", title: "Application Structure", body: "Collaborated on the application's layout, reading experience, and core content flows." },
+          { num: "02 · BUILD", title: "Feature Development", body: "Contributed to implementing application features and connecting interface components." },
+          { num: "03 · WORKFLOW", title: "Team Collaboration", body: "Practiced coordinated team-based engineering, task division, and iterative review." }
+        ]
+      }
+    };
+
+    function selectCaseStudy(key, activeBtn) {
+      const data = CASE_STUDIES[key];
+      if (!data) return;
+
+      document.querySelectorAll(".cs-tab").forEach(function (btn) {
+        const active = btn === activeBtn;
+        btn.classList.toggle("bg-primary", active);
+        btn.classList.toggle("text-on-primary", active);
+        btn.classList.toggle("border", !active);
+        btn.classList.toggle("border-outline-variant", !active);
+        btn.classList.toggle("text-on-surface-variant", !active);
+      });
+
+      document.getElementById("cs-category").textContent = data.category;
+      document.getElementById("cs-title").textContent = data.title;
+      document.getElementById("cs-summary").textContent = data.summary;
+      document.getElementById("cs-meta-discipline").textContent = data.discipline;
+      document.getElementById("cs-meta-stack").textContent = data.stack;
+      document.getElementById("cs-meta-context").textContent = data.context;
+      document.getElementById("cs-problem-heading").innerHTML = data.problemHeading;
+      document.getElementById("cs-problem-body").textContent = data.problemBody;
+      document.getElementById("cs-goal-quote").textContent = data.goalQuote;
+      document.getElementById("cs-goal-footer").textContent = data.goalFooter;
+      document.getElementById("cs-visual").innerHTML = data.visual;
+
+      const ghBtn = document.getElementById("cs-github-btn");
+      if (data.github) {
+        ghBtn.href = data.github;
+        ghBtn.classList.remove("hidden");
+      } else {
+        ghBtn.classList.add("hidden");
+      }
+
+      const rowsContainer = document.getElementById("cs-rows");
+      rowsContainer.innerHTML = data.rows.map(function (row, idx) {
+        const numColor = idx === 0 ? "text-primary" : "text-on-surface-variant";
+        return '<article class="py-7 border-b border-outline-variant grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">' +
+          '<span class="md:col-span-3 font-mono text-mono-sm uppercase ' + numColor + '">' + row.num + '</span>' +
+          '<h3 class="md:col-span-4 font-headline text-headline-sm text-on-surface">' + row.title + '</h3>' +
+          '<p class="md:col-span-5 font-body text-body-sm text-on-surface-variant text-pretty">' + row.body + '</p>' +
+          '</article>';
+      }).join("");
+    }
+
+    function openResumeModal() { document.getElementById("resume-modal").showModal(); }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById("mobile-menu");
+      const btn = document.getElementById("mobile-menu-btn");
+      const isHidden = menu.classList.contains("hidden");
+      menu.classList.toggle("hidden", !isHidden);
+      btn.setAttribute("aria-expanded", isHidden ? "true" : "false");
+    }
+
+    function closeMobileMenu() {
+      document.getElementById("mobile-menu").classList.add("hidden");
+      document.getElementById("mobile-menu-btn").setAttribute("aria-expanded", "false");
+    }
+
+    // Reference Circular Cursor
+    (function () {
+      const isFinePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      const isReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!isFinePointer || isReducedMotion || "ontouchstart" in window) return;
+
+      const cursor = document.createElement("div");
+      cursor.id = "ref-cursor";
+      cursor.setAttribute("aria-hidden", "true");
+      cursor.innerHTML = '<span class="cursor-dot"></span><span class="cursor-label">VIEW</span>';
+      document.body.appendChild(cursor);
+
+      let targetX = -100, targetY = -100;
+      let currentX = -100, currentY = -100;
+      let hasMoved = false;
+      let rafId = null;
+
+      function tick() {
+        currentX += (targetX - currentX) * 0.16;
+        currentY += (targetY - currentY) * 0.16;
+        const offset = cursor.classList.contains("is-view") ? 34 : (cursor.classList.contains("is-hovering") ? 23 : 17);
+        cursor.style.transform = "translate3d(" + (currentX - offset) + "px, " + (currentY - offset) + "px, 0)";
+        rafId = window.requestAnimationFrame(tick);
+      }
+
+      document.addEventListener("mousemove", function (e) {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (!hasMoved) {
+          hasMoved = true;
+          currentX = targetX;
+          currentY = targetY;
+          document.body.classList.add("custom-cursor-active");
+          cursor.classList.add("is-visible");
+          if (!rafId) rafId = window.requestAnimationFrame(tick);
+        }
+      }, { passive: true });
+
+      document.addEventListener("mouseleave", function () { cursor.classList.remove("is-visible"); });
+      document.addEventListener("mouseenter", function () { if (hasMoved) cursor.classList.add("is-visible"); });
+
+      document.addEventListener("mouseover", function (e) {
+        if (!e.target) return;
+        if (e.target.closest("[data-cursor='view']")) {
+          cursor.classList.add("is-view");
+          cursor.classList.remove("is-hovering");
+        } else if (e.target.closest("a, button, input, textarea")) {
+          cursor.classList.add("is-hovering");
+          cursor.classList.remove("is-view");
+        }
+      });
+
+      document.addEventListener("mouseout", function (e) {
+        if (!e.target) return;
+        if (e.target.closest("[data-cursor='view']")) cursor.classList.remove("is-view");
+        if (e.target.closest("a, button, input, textarea")) cursor.classList.remove("is-hovering");
+      });
+    })();
+  </script>
+</body>
+</html>
