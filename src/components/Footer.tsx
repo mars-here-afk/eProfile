@@ -5,6 +5,8 @@ import { NavTarget } from './Header';
 interface FooterProps {
   currentView: AppView;
   onNavigate: (target: NavTarget) => void;
+  onOpenLegal: (view: 'privacy' | 'terms' | 'cookies') => void;
+  onOpenCookieSettings: () => void;
 }
 
 const FOOTER_LINKS: { id: NavTarget; label: string }[] = [
@@ -16,7 +18,12 @@ const FOOTER_LINKS: { id: NavTarget; label: string }[] = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export function Footer({ currentView, onNavigate }: FooterProps) {
+export function Footer({
+  currentView,
+  onNavigate,
+  onOpenLegal,
+  onOpenCookieSettings,
+}: FooterProps) {
   const isHighlighted = (id: NavTarget) => {
     if (currentView === 'case-study' && id === 'projects') return true;
     if (currentView === 'skills-experience' && (id === 'skills' || id === 'experience')) return true;
@@ -73,13 +80,71 @@ export function Footer({ currentView, onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="border-t border-outline-variant pt-6 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <span className="font-body text-body-sm text-on-surface-variant">
-            © 2026 Baasim Ahmed. All rights reserved.
-          </span>
-          <span className="font-mono text-mono-sm uppercase text-on-surface-variant">
-            REVA UNIVERSITY · BENGALURU, INDIA
-          </span>
+        <div className="border-t border-outline-variant pt-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span className="font-body text-body-sm text-on-surface-variant">
+              © 2026 Baasim Ahmed. All rights reserved.
+            </span>
+            <span className="font-mono text-mono-sm uppercase text-on-surface-variant">
+              REVA UNIVERSITY · BENGALURU, INDIA
+            </span>
+          </div>
+
+          <nav
+            aria-label="Legal and Privacy Navigation"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2"
+          >
+            <button
+              type="button"
+              aria-current={currentView === 'privacy' ? 'page' : undefined}
+              onClick={() => onOpenLegal('privacy')}
+              className={`font-body text-body-sm transition-colors whitespace-nowrap ${
+                currentView === 'privacy'
+                  ? 'text-primary'
+                  : 'text-on-surface-variant hover:text-on-surface'
+              }`}
+            >
+              Privacy Policy
+            </button>
+            <button
+              type="button"
+              aria-current={currentView === 'terms' ? 'page' : undefined}
+              onClick={() => onOpenLegal('terms')}
+              className={`font-body text-body-sm transition-colors whitespace-nowrap ${
+                currentView === 'terms'
+                  ? 'text-primary'
+                  : 'text-on-surface-variant hover:text-on-surface'
+              }`}
+            >
+              Terms of Service
+            </button>
+            <button
+              type="button"
+              aria-current={currentView === 'cookies' ? 'page' : undefined}
+              onClick={() => onOpenLegal('cookies')}
+              className={`font-body text-body-sm transition-colors whitespace-nowrap ${
+                currentView === 'cookies'
+                  ? 'text-primary'
+                  : 'text-on-surface-variant hover:text-on-surface'
+              }`}
+            >
+              Cookie Policy
+            </button>
+            <button
+              type="button"
+              onClick={onOpenCookieSettings}
+              className="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap"
+            >
+              Cookie Settings
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('contact')}
+              className="font-body text-body-sm text-on-surface-variant hover:text-on-surface transition-colors whitespace-nowrap"
+            >
+              Contact
+            </button>
+          </nav>
         </div>
       </div>
     </footer>

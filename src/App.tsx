@@ -10,9 +10,31 @@ import { Footer } from './components/Footer';
 import { OverviewPage } from './components/OverviewPage';
 import { CaseStudyPage } from './components/CaseStudyPage';
 import { SkillsExperiencePage } from './components/SkillsExperiencePage';
+import {
+  CookiePolicyPage,
+  PrivacyPolicyPage,
+  TermsOfServicePage,
+} from './components/LegalPages';
 import { ProjectModal } from './components/ProjectModal';
 import { ResumeModal } from './components/ResumeModal';
+import { CookieSettingsModal } from './components/CookieSettingsModal';
 import { CustomCursor } from './components/CustomCursor';
+
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== 'undefined' &&
+    Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  );
+}
+
+const VIEW_TITLES: Record<AppView, string> = {
+  overview: 'Baasim Ahmed — Editorial Portfolio',
+  'skills-experience': 'Baasim Ahmed — Skills & Experience',
+  'case-study': 'Baasim Ahmed — Project Case Study',
+  privacy: 'Baasim Ahmed — Privacy Policy',
+  terms: 'Baasim Ahmed — Terms of Service',
+  cookies: 'Baasim Ahmed — Cookie Policy',
+};
 
 export default function App() {
   const [currentView, setCurrentView] = useState<AppView>('overview');
@@ -20,23 +42,32 @@ export default function App() {
   const [activeCaseStudy, setActiveCaseStudy] = useState<CaseStudyKey>('assistive');
   const [modalProjectKey, setModalProjectKey] = useState<CaseStudyKey | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false);
+
+  const scrollToTop = useCallback(() => {
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+    });
+  }, []);
 
   const scrollToElement = useCallback((id: string) => {
     window.requestAnimationFrame(() => {
+      const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
       if (id === 'home') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior });
         return;
       }
       const el = document.getElementById(id);
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
+        el.scrollIntoView({ behavior });
       }
     });
   }, []);
 
   const handleNavigate = useCallback(
     (target: NavTarget) => {
-      // On secondary screens, Skills/Experience jump to the dedicated Skills & Experience screen;
+      // On secondary views, Skills/Experience jump to the dedicated Skills & Experience screen;
       // on Overview, they scroll smoothly to the corresponding overview section.
       if (currentView !== 'overview' && (target === 'skills' || target === 'experience')) {
         setCurrentView('skills-experience');
@@ -58,11 +89,14 @@ export default function App() {
     [currentView, scrollToElement]
   );
 
-  const handleOpenCaseStudy = useCallback((key: CaseStudyKey) => {
-    setActiveCaseStudy(key);
-    setCurrentView('case-study');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  const handleOpenCaseStudy = useCallback(
+    (key: CaseStudyKey) => {
+      setActiveCaseStudy(key);
+      setCurrentView('case-study');
+      scrollToTop();
+    },
+    [scrollToTop]
+  );
 
   const handleOpenSkillsExperience = useCallback(
     (section?: 'skills-section' | 'experience-section') => {
@@ -70,11 +104,24 @@ export default function App() {
       if (section) {
         setTimeout(() => scrollToElement(section), 40);
       } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        scrollToTop();
       }
     },
-    [scrollToElement]
+    [scrollToElement, scrollToTop]
   );
+
+  const handleOpenLegal = useCallback(
+    (view: 'privacy' | 'terms' | 'cookies') => {
+      setCurrentView(view);
+      scrollToTop();
+    },
+    [scrollToTop]
+  );
+
+  // Sync document title for accessibility and browser navigation clarity
+  useEffect(() => {
+    document.title = VIEW_TITLES[currentView];
+  }, [currentView]);
 
   // Track active section in Overview via IntersectionObserver
   useEffect(() => {
@@ -108,22 +155,29 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface font-body">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-primary focus:text-on-primary focus:font-body focus:text-label-md focus:font-semibold"
+      >
+        Skip to main content
+      </a>
+
       <CustomCursor />
 
       <Header
         currentView={currentView}
         activeSection={activeSection}
         onNavigate={handleNavigate}
-        onOpenResume={() => setResumeOpen(true)}
       />
 
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
         {currentView === 'overview' && (
           <OverviewPage
             onOpenResume={() => setResumeOpen(true)}
             onOpenProjectModal={(key) => setModalProjectKey(key)}
             onOpenCaseStudy={handleOpenCaseStudy}
             onOpenSkillsExperience={handleOpenSkillsExperience}
+            onOpenPrivacy={() => handleOpenLegal('privacy')}
           />
         )}
 
@@ -143,9 +197,38 @@ export default function App() {
             onGoToContact={() => handleNavigate('contact')}
           />
         )}
+
+        {currentView === 'privacy' && (
+          <PrivacyPolicyPage
+            onBackToHome={() => handleNavigate('home')}
+            onGoToContact={() => handleNavigate('contact')}
+            onOpenCookiePolicy={() => handleOpenLegal('cookies')}
+            onOpenCookieSettings={() => setCookieSettingsOpen(true)}
+          />
+        )}
+
+        {currentView === 'terms' && (
+          <TermsOfServicePage
+            onBackToHome={() => handleNavigate('home')}
+            onGoToContact={() => handleNavigate('contact')}
+          />
+        )}
+
+        {currentView === 'cookies' && (
+          <CookiePolicyPage
+            onBackToHome={() => handleNavigate('home')}
+            onGoToContact={() => handleNavigate('contact')}
+            onOpenCookieSettings={() => setCookieSettingsOpen(true)}
+          />
+        )}
       </main>
 
-      <Footer currentView={currentView} onNavigate={handleNavigate} />
+      <Footer
+        currentView={currentView}
+        onNavigate={handleNavigate}
+        onOpenLegal={handleOpenLegal}
+        onOpenCookieSettings={() => setCookieSettingsOpen(true)}
+      />
 
       <ProjectModal
         projectKey={modalProjectKey}
@@ -154,6 +237,12 @@ export default function App() {
       />
 
       <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+
+      <CookieSettingsModal
+        open={cookieSettingsOpen}
+        onClose={() => setCookieSettingsOpen(false)}
+        onOpenCookiePolicy={() => handleOpenLegal('cookies')}
+      />
     </div>
   );
 }

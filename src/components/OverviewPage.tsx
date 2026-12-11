@@ -4,8 +4,10 @@ import {
   ArrowUpRight,
   Brain,
   Calendar,
+  Check,
   Clapperboard,
   Code2,
+  Copy,
   Database,
   Download,
   Globe,
@@ -29,12 +31,14 @@ import {
   EditorSchematic,
   EProfileSchematic,
 } from './ProjectSchematics';
+import { ResumeDownloadLink } from './ResumeDownloadLink';
 
 interface OverviewPageProps {
   onOpenResume: () => void;
   onOpenProjectModal: (key: CaseStudyKey) => void;
   onOpenCaseStudy: (key: CaseStudyKey) => void;
   onOpenSkillsExperience: (section?: 'skills-section' | 'experience-section') => void;
+  onOpenPrivacy: () => void;
 }
 
 function renderSkillIcon(icon: 'terminal' | 'globe' | 'database' | 'brain') {
@@ -70,27 +74,76 @@ export function OverviewPage({
   onOpenProjectModal,
   onOpenCaseStudy,
   onOpenSkillsExperience,
+  onOpenPrivacy,
 }: OverviewPageProps) {
   const [portraitFailed, setPortraitFailed] = useState(false);
   const [contactSubmitted, setContactSubmitted] = useState(false);
+  const [copiedDraft, setCopiedDraft] = useState(false);
   const [contactForm, setContactForm] = useState({ name: '', email: '', message: '' });
+  const [contactErrors, setContactErrors] = useState<{
+    name?: string;
+    email?: string;
+    message?: string;
+  }>({});
   const nameInputRef = useRef<HTMLInputElement>(null);
 
   const scrollToProjects = () => {
-    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('projects')?.scrollIntoView({
+      behavior: prefersReduced ? 'auto' : 'smooth',
+    });
   };
 
   const focusContactForm = () => {
     nameInputRef.current?.focus();
   };
 
+  const validateContact = () => {
+    const nextErrors: { name?: string; email?: string; message?: string } = {};
+    if (!contactForm.name.trim()) {
+      nextErrors.name = 'Please enter your name.';
+    }
+    const emailTrimmed = contactForm.email.trim();
+    if (!emailTrimmed) {
+      nextErrors.email = 'Please enter your email address.';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrimmed)) {
+      nextErrors.email = 'Please enter a valid email address (for example, name@domain.com).';
+    }
+    if (!contactForm.message.trim()) {
+      nextErrors.message = 'Please enter a brief message.';
+    }
+    return nextErrors;
+  };
+
   const handleContactSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const nextErrors = validateContact();
+    setContactErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) {
+      setContactSubmitted(false);
+      return;
+    }
+    setCopiedDraft(false);
     setContactSubmitted(true);
+  };
+
+  const handleCopyDraft = async () => {
+    const text = `From: ${contactForm.name.trim()} (${contactForm.email.trim()})\n\n${contactForm.message.trim()}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedDraft(true);
+    } catch {
+      setCopiedDraft(false);
+    }
   };
 
   const handleResetContact = () => {
     setContactForm({ name: '', email: '', message: '' });
+    setContactErrors({});
+    setCopiedDraft(false);
     setContactSubmitted(false);
   };
 
@@ -132,14 +185,10 @@ export function OverviewPage({
                 <ArrowDown size={17} aria-hidden="true" />
               </button>
 
-              <button
-                type="button"
-                onClick={onOpenResume}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-outline-variant text-on-surface font-body text-label-md hover:border-on-surface transition-colors whitespace-nowrap"
-              >
+              <ResumeDownloadLink className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-outline-variant text-on-surface font-body text-label-md hover:border-on-surface transition-colors whitespace-nowrap">
                 <Download size={17} className="text-primary" aria-hidden="true" />
                 <span>Download Resume</span>
-              </button>
+              </ResumeDownloadLink>
 
               <div className="flex items-center gap-2 ml-1">
                 <a
@@ -696,50 +745,113 @@ export function OverviewPage({
                   </div>
                   <ArrowUpRight size={18} className="text-primary shrink-0" aria-hidden="true" />
                 </a>
+
+                <button
+                  type="button"
+                  onClick={onOpenResume}
+                  className="text-left rounded-sm bg-surface-container border border-outline-variant p-4 flex items-center justify-between hover:border-primary transition-colors"
+                >
+                  <div>
+                    <span className="block font-headline text-headline-sm text-on-surface">
+                      Resume &amp; Drive Tools
+                    </span>
+                    <span className="block font-body text-body-sm text-on-surface-variant">
+                      Download PDF or attach from Google Drive
+                    </span>
+                  </div>
+                  <Download size={18} className="text-primary shrink-0" aria-hidden="true" />
+                </button>
               </div>
             </div>
 
-            <div className="lg:col-span-7 rounded-sm bg-surface-container border border-outline-variant p-6 md:p-10">
-              <form onSubmit={handleContactSubmit} className="flex flex-col gap-5">
+            <div className="lg:col-span-7 rounded-sm bg-surface-container border border-outline-variant p-6 md:p-10 flex flex-col gap-6">
+              <form onSubmit={handleContactSubmit} noValidate className="flex flex-col gap-5">
+                <p className="font-body text-body-sm text-on-surface-variant text-pretty">
+                  Only your Name, Email, and Message are requested to compose an inquiry. This static
+                  portfolio has no backend database—your text stays in temporary browser memory and
+                  is not stored or transmitted automatically.{' '}
+                  <button
+                    type="button"
+                    onClick={onOpenPrivacy}
+                    className="text-on-surface underline underline-offset-4 hover:text-primary transition-colors"
+                  >
+                    Privacy &amp; Data Rights
+                  </button>
+                </p>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="flex flex-col gap-1.5">
                     <label
                       htmlFor="contact-name"
                       className="font-mono text-mono-sm uppercase text-on-surface-variant"
                     >
-                      NAME
+                      NAME <span className="text-primary" aria-hidden="true">*</span>
                     </label>
                     <input
                       ref={nameInputRef}
                       id="contact-name"
                       type="text"
                       required
+                      aria-required="true"
+                      aria-invalid={Boolean(contactErrors.name)}
+                      aria-describedby={contactErrors.name ? 'contact-name-error' : undefined}
                       value={contactForm.name}
-                      onChange={(e) =>
-                        setContactForm((prev) => ({ ...prev, name: e.target.value }))
-                      }
+                      onChange={(e) => {
+                        setContactForm((prev) => ({ ...prev, name: e.target.value }));
+                        if (contactErrors.name) {
+                          setContactErrors((prev) => ({ ...prev, name: undefined }));
+                        }
+                      }}
                       placeholder="Your name"
-                      className="w-full rounded-sm bg-surface border border-outline-variant px-4 py-3 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none"
+                      className={`w-full rounded-sm bg-surface border px-4 py-3 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary ${
+                        contactErrors.name ? 'border-primary' : 'border-outline-variant'
+                      }`}
                     />
+                    {contactErrors.name && (
+                      <span
+                        id="contact-name-error"
+                        role="alert"
+                        className="font-mono text-mono-sm text-primary"
+                      >
+                        {contactErrors.name}
+                      </span>
+                    )}
                   </div>
                   <div className="flex flex-col gap-1.5">
                     <label
                       htmlFor="contact-email"
                       className="font-mono text-mono-sm uppercase text-on-surface-variant"
                     >
-                      EMAIL
+                      EMAIL <span className="text-primary" aria-hidden="true">*</span>
                     </label>
                     <input
                       id="contact-email"
                       type="email"
                       required
+                      aria-required="true"
+                      aria-invalid={Boolean(contactErrors.email)}
+                      aria-describedby={contactErrors.email ? 'contact-email-error' : undefined}
                       value={contactForm.email}
-                      onChange={(e) =>
-                        setContactForm((prev) => ({ ...prev, email: e.target.value }))
-                      }
+                      onChange={(e) => {
+                        setContactForm((prev) => ({ ...prev, email: e.target.value }));
+                        if (contactErrors.email) {
+                          setContactErrors((prev) => ({ ...prev, email: undefined }));
+                        }
+                      }}
                       placeholder="you@domain.com"
-                      className="w-full rounded-sm bg-surface border border-outline-variant px-4 py-3 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none"
+                      className={`w-full rounded-sm bg-surface border px-4 py-3 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary ${
+                        contactErrors.email ? 'border-primary' : 'border-outline-variant'
+                      }`}
                     />
+                    {contactErrors.email && (
+                      <span
+                        id="contact-email-error"
+                        role="alert"
+                        className="font-mono text-mono-sm text-primary"
+                      >
+                        {contactErrors.email}
+                      </span>
+                    )}
                   </div>
                 </div>
                 <div className="flex flex-col gap-1.5">
@@ -747,43 +859,91 @@ export function OverviewPage({
                     htmlFor="contact-message"
                     className="font-mono text-mono-sm uppercase text-on-surface-variant"
                   >
-                    MESSAGE
+                    MESSAGE <span className="text-primary" aria-hidden="true">*</span>
                   </label>
                   <textarea
                     id="contact-message"
                     rows={4}
                     required
+                    aria-required="true"
+                    aria-invalid={Boolean(contactErrors.message)}
+                    aria-describedby={contactErrors.message ? 'contact-message-error' : undefined}
                     value={contactForm.message}
-                    onChange={(e) =>
-                      setContactForm((prev) => ({ ...prev, message: e.target.value }))
-                    }
+                    onChange={(e) => {
+                      setContactForm((prev) => ({ ...prev, message: e.target.value }));
+                      if (contactErrors.message) {
+                        setContactErrors((prev) => ({ ...prev, message: undefined }));
+                      }
+                    }}
                     placeholder="Share details about an internship, project, or collaboration..."
-                    className="w-full rounded-sm bg-surface border border-outline-variant px-4 py-3 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none"
+                    className={`w-full rounded-sm bg-surface border px-4 py-3 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary ${
+                      contactErrors.message ? 'border-primary' : 'border-outline-variant'
+                    }`}
                   />
+                  {contactErrors.message && (
+                    <span
+                      id="contact-message-error"
+                      role="alert"
+                      className="font-mono text-mono-sm text-primary"
+                    >
+                      {contactErrors.message}
+                    </span>
+                  )}
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                   <button
                     type="submit"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-primary text-on-primary font-body text-label-md font-semibold hover:bg-on-surface transition-colors whitespace-nowrap"
                   >
-                    <span>Send Message</span>
+                    <span>Prepare Message</span>
                     <Send size={16} aria-hidden="true" />
                   </button>
-                  {contactSubmitted && (
+                </div>
+
+                {contactSubmitted && (
+                  <div
+                    role="status"
+                    className="rounded-sm bg-surface border border-outline-variant p-4 flex flex-col gap-3"
+                  >
+                    <p className="font-mono text-mono-sm text-success">
+                      DRAFT READY IN BROWSER — NOT SENT TO A SERVER.
+                    </p>
+                    <p className="font-body text-body-sm text-on-surface-variant text-pretty">
+                      No backend submission service is configured on this portfolio. Copy your
+                      prepared inquiry below and send it directly via LinkedIn.
+                    </p>
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="font-mono text-mono-sm text-success">
-                        MESSAGE PREPARED — CONNECT VIA LINKEDIN FOR FASTEST RESPONSE.
-                      </span>
+                      <button
+                        type="button"
+                        onClick={handleCopyDraft}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-outline-variant text-on-surface font-body text-label-md hover:border-primary transition-colors whitespace-nowrap"
+                      >
+                        {copiedDraft ? (
+                          <Check size={15} className="text-success" aria-hidden="true" />
+                        ) : (
+                          <Copy size={15} aria-hidden="true" />
+                        )}
+                        <span>{copiedDraft ? 'Copied Draft' : 'Copy Draft'}</span>
+                      </button>
+                      <a
+                        href={SOCIAL_LINKS.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary font-body text-label-md font-semibold hover:bg-on-surface transition-colors whitespace-nowrap"
+                      >
+                        <span>Open LinkedIn</span>
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </a>
                       <button
                         type="button"
                         onClick={handleResetContact}
-                        className="font-mono text-mono-sm uppercase text-on-surface-variant hover:text-primary underline underline-offset-4"
+                        className="px-3 py-2 font-mono text-mono-sm uppercase text-on-surface-variant hover:text-primary underline underline-offset-4 whitespace-nowrap"
                       >
-                        Reset
+                        Clear Draft
                       </button>
                     </div>
-                  )}
-                </div>
+                  </div>
+                )}
               </form>
             </div>
           </div>

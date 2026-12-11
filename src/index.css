@@ -101,7 +101,7 @@
   border: 1.5px solid rgba(143, 142, 137, 0.8);
   background-color: transparent;
   pointer-events: none;
-  z-index: 9999;
+  z-index: 2147483647;
   opacity: 0;
   display: flex;
   align-items: center;
@@ -166,11 +166,14 @@
 }
 
 body.custom-cursor-active,
-body.custom-cursor-active a,
-body.custom-cursor-active button,
-body.custom-cursor-active input,
-body.custom-cursor-active textarea {
+body.custom-cursor-active * {
   cursor: none !important;
+}
+
+/* Accessible keyboard focus indicator across all interactive controls */
+:focus-visible {
+  outline: 2px solid #FF4D2E;
+  outline-offset: 3px;
 }
 
 /* Native dialog backdrop styling */
@@ -180,6 +183,9 @@ dialog::backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
   #ref-cursor {
     display: none;
   }

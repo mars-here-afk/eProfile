@@ -1,8 +1,88 @@
-export type AppView = 'overview' | 'skills-experience' | 'case-study';
+export type AppView =
+  | 'overview'
+  | 'skills-experience'
+  | 'case-study'
+  | 'privacy'
+  | 'terms'
+  | 'cookies';
 
 export type CaseStudyKey = 'assistive' | 'editor' | 'blog';
 
 export type SkillFilterGroup = 'all' | 'core' | 'data' | 'domains';
+
+export const PRIVACY_CONTACT_EMAIL = 'privacy-placeholder@example.com';
+
+export interface ThirdPartyServiceAuditItem {
+  service: string;
+  purpose: string;
+  dataProcessed: string;
+  status: string;
+}
+
+export const THIRD_PARTY_SERVICE_AUDIT: ThirdPartyServiceAuditItem[] = [
+  {
+    service: 'Google Fonts (fonts.googleapis.com / fonts.gstatic.com)',
+    purpose: 'Loads the Plus Jakarta Sans and Space Mono typefaces used across the site.',
+    dataProcessed:
+      'Standard web request metadata (IP address and browser user-agent) sent to Google when fetching font files. No form data or cookies are sent.',
+    status: 'Active · Typography Only',
+  },
+  {
+    service: 'Google User Content CDN (lh3.googleusercontent.com)',
+    purpose: 'Serves the portfolio owner portrait photograph in the hero section.',
+    dataProcessed:
+      'Requested with referrerPolicy="no-referrer" so page referrer URLs are withheld. Falls back to a local monogram if unavailable.',
+    status: 'Active · Portrait Image',
+  },
+  {
+    service: 'GitHub & LinkedIn (Outbound Links)',
+    purpose: 'External links to public code repositories and Baasim Ahmed’s LinkedIn profile.',
+    dataProcessed:
+      'No embedded trackers or widgets are loaded on this site. Data is processed by GitHub or LinkedIn only if you choose to click an external link.',
+    status: 'Outbound Link Only',
+  },
+  {
+    service: 'Firebase Authentication & Google Drive API (Optional)',
+    purpose:
+      'Optional user-initiated tool inside the Resume dialog to sign in with Google and browse/attach a resume file from Google Drive.',
+    dataProcessed:
+      'Inactive unless you explicitly click "Connect Drive" and sign in. OAuth access tokens are cached only in browser memory and cleared on sign-out or refresh.',
+    status: 'Optional · User-Triggered Only',
+  },
+  {
+    service: 'Analytics, Advertising & Tracking SDKs',
+    purpose: 'None used.',
+    dataProcessed: 'Zero analytics scripts, advertising pixels, or behavioral profiling tools are loaded.',
+    status: 'Not Used',
+  },
+];
+
+export interface CookieInventoryItem {
+  name: string;
+  type: string;
+  category: 'Strictly Necessary' | 'Analytics' | 'Marketing';
+  purpose: string;
+  duration: string;
+}
+
+export const COOKIE_STORAGE_INVENTORY: CookieInventoryItem[] = [
+  {
+    name: 'In-memory UI state (React state)',
+    type: 'Browser Memory (No Cookie)',
+    category: 'Strictly Necessary',
+    purpose:
+      'Tracks the current view, active project case study tab, skill filter selection, and modal visibility while you browse.',
+    duration: 'Cleared when you close or refresh the tab',
+  },
+  {
+    name: 'baasim_privacy_prefs',
+    type: 'localStorage (Optional on Save)',
+    category: 'Strictly Necessary',
+    purpose:
+      'Created only if you explicitly save preferences in Cookie Settings so the site remembers your choice without re-prompting.',
+    duration: 'Until cleared in Cookie Settings or browser settings',
+  },
+];
 
 export const PORTRAIT_IMAGE_URL =
   'https://lh3.googleusercontent.com/aida/ALJJyrC_PVGnE6L_-Qh7XSSppGax6AVYmWLhHW5pA-U1iwUCIiQ4BIX9pGZYoCuZFjLy2_epd16nHLnbqarEoP5jKySiNX7u1qX_QmgL3BpQAHdhjbRS293wljTY5IvF-IWKRySgumdScecx8l_7Ad6B9jey6OuJGBOJhqVOrKqRZ2XuLgWidXnggOWq4lOT4Dba5DsZux3rrrtaQzXLfCINBRq0-HKznRjLo7B4i6wBtSMIpm8NBug5CsEV4GdN';

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { AppView } from '../data/portfolioData';
+import { ResumeDownloadLink } from './ResumeDownloadLink';
 
 export type NavTarget = 'home' | 'about' | 'skills' | 'projects' | 'experience' | 'contact';
 
@@ -8,7 +9,6 @@ interface HeaderProps {
   currentView: AppView;
   activeSection: NavTarget;
   onNavigate: (target: NavTarget) => void;
-  onOpenResume: () => void;
 }
 
 const NAV_ITEMS: { id: NavTarget; label: string }[] = [
@@ -20,10 +20,13 @@ const NAV_ITEMS: { id: NavTarget; label: string }[] = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export function Header({ currentView, activeSection, onNavigate, onOpenResume }: HeaderProps) {
+export function Header({ currentView, activeSection, onNavigate }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const isNavItemActive = (id: NavTarget) => {
+    if (currentView === 'privacy' || currentView === 'terms' || currentView === 'cookies') {
+      return false;
+    }
     if (currentView === 'case-study') {
       return id === 'projects';
     }
@@ -61,6 +64,7 @@ export function Header({ currentView, activeSection, onNavigate, onOpenResume }:
               <button
                 key={item.id}
                 type="button"
+                aria-current={active ? 'page' : undefined}
                 onClick={() => handleNavClick(item.id)}
                 className={`font-body text-label-md transition-colors whitespace-nowrap shrink-0 ${
                   active
@@ -76,13 +80,9 @@ export function Header({ currentView, activeSection, onNavigate, onOpenResume }:
 
         {/* Right Pill Outline CTA */}
         <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenResume}
-            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-on-surface/40 text-on-surface font-body text-label-md hover:border-primary hover:text-primary transition-colors whitespace-nowrap shrink-0"
-          >
+          <ResumeDownloadLink className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-on-surface/40 text-on-surface font-body text-label-md hover:border-primary hover:text-primary transition-colors whitespace-nowrap shrink-0">
             <span>Download Resume</span>
-          </button>
+          </ResumeDownloadLink>
 
           <button
             type="button"
@@ -117,16 +117,12 @@ export function Header({ currentView, activeSection, onNavigate, onOpenResume }:
                 </button>
               );
             })}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenResume();
-              }}
-              className="mt-2 w-full px-5 py-2.5 rounded-full border border-on-surface/40 text-on-surface font-body text-label-md hover:border-primary hover:text-primary transition-colors"
+            <ResumeDownloadLink
+              onBeforeDownload={() => setMobileMenuOpen(false)}
+              className="mt-2 w-full inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-on-surface/40 text-on-surface font-body text-label-md hover:border-primary hover:text-primary transition-colors"
             >
-              Download Resume
-            </button>
+              <span>Download Resume</span>
+            </ResumeDownloadLink>
           </nav>
         </div>
       )}
