@@ -96,7 +96,7 @@ export function SkillsExperiencePage({
       </section>
 
       {/* SECTION 1: TECHNICAL SKILLS & FOCUS AREAS */}
-      <section id="skills-section" className="border-t border-outline-variant bg-surface-container-low">
+      <section id="skills-section" className="border-t border-outline-variant bg-surface-container-low/75">
         <div className="max-w-6xl mx-auto px-6 py-20 md:py-24 flex flex-col gap-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="flex flex-col gap-3 max-w-xl">
@@ -233,7 +233,7 @@ export function SkillsExperiencePage({
       </section>
 
       {/* SECTION 3: EDUCATION & NEXT STEP CTA */}
-      <section className="border-t border-outline-variant bg-surface-container-low">
+      <section className="border-t border-outline-variant bg-surface-container-low/75">
         <div className="max-w-6xl mx-auto px-6 py-20 md:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             <div className="lg:col-span-7 rounded-sm bg-surface-container border border-outline-variant p-8 flex flex-col justify-between gap-6">

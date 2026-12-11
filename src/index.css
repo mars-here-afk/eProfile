@@ -182,11 +182,74 @@ dialog::backdrop {
   backdrop-filter: blur(4px);
 }
 
+/* Ambient Falling Petals Background */
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--petal-opacity, 0.22);
+  }
+  92% {
+    opacity: var(--petal-opacity, 0.22);
+  }
+  100% {
+    transform: translate3d(0, 114vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes petal-sway {
+  0% {
+    transform: translate3d(calc(var(--petal-sway, 26px) * -0.5), 0, 0)
+      rotate(var(--petal-rot-a, -18deg));
+  }
+  50% {
+    transform: translate3d(calc(var(--petal-sway, 26px) * 0.5), 0, 0)
+      rotate(var(--petal-rot-b, 22deg));
+  }
+  100% {
+    transform: translate3d(calc(var(--petal-sway, 26px) * -0.5), 0, 0)
+      rotate(var(--petal-rot-a, -18deg));
+  }
+}
+
+.petal-fall {
+  position: absolute;
+  top: 0;
+  will-change: transform, opacity;
+  animation: petal-fall var(--fall-duration, 20s) linear var(--fall-delay, 0s) infinite;
+}
+
+.petal-sway {
+  will-change: transform;
+  animation: petal-sway var(--sway-duration, 7s) ease-in-out var(--sway-delay, 0s) infinite;
+}
+
+@media (max-width: 767px) {
+  .petal-desktop-only {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
   }
   #ref-cursor {
+    display: none;
+  }
+  .petal-fall {
+    animation: none !important;
+    transform: translate3d(0, var(--static-y, 24vh), 0) !important;
+    opacity: calc(var(--petal-opacity, 0.2) * 0.85) !important;
+  }
+  .petal-sway {
+    animation: none !important;
+    transform: rotate(var(--petal-rot-a, -14deg)) !important;
+  }
+  .petal-static-hide {
     display: none;
   }
 }

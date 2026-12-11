@@ -70,7 +70,7 @@ export function PrivacyPolicyPage({
       </section>
 
       {/* Core Privacy Disclosures */}
-      <section className="border-t border-outline-variant bg-surface-container-low">
+      <section className="border-t border-outline-variant bg-surface-container-low/75">
         <div className="max-w-6xl mx-auto px-6 py-20 md:py-24 flex flex-col gap-12">
           <div className="flex flex-col gap-3 max-w-2xl">
             <span className="font-mono text-mono-sm uppercase text-primary">
@@ -194,7 +194,7 @@ export function PrivacyPolicyPage({
       </section>
 
       {/* Privacy & Your Data Rights */}
-      <section id="privacy-rights" className="border-t border-outline-variant bg-surface-container-low">
+      <section id="privacy-rights" className="border-t border-outline-variant bg-surface-container-low/75">
         <div className="max-w-6xl mx-auto px-6 py-20 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-6 flex flex-col gap-6">
             <span className="font-mono text-mono-sm uppercase text-primary">
@@ -313,7 +313,7 @@ export function TermsOfServicePage({ onBackToHome, onGoToContact }: LegalPageCom
         </div>
       </section>
 
-      <section className="border-t border-outline-variant bg-surface-container-low">
+      <section className="border-t border-outline-variant bg-surface-container-low/75">
         <div className="max-w-6xl mx-auto px-6 py-20 md:py-24 flex flex-col border-t border-outline-variant">
           <article className="py-7 border-b border-outline-variant grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
             <span className="md:col-span-3 font-mono text-mono-sm uppercase text-primary">
@@ -440,7 +440,7 @@ export function CookiePolicyPage({
         </div>
       </section>
 
-      <section className="border-t border-outline-variant bg-surface-container-low">
+      <section className="border-t border-outline-variant bg-surface-container-low/75">
         <div className="max-w-6xl mx-auto px-6 py-20 md:py-24 flex flex-col gap-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-7 flex flex-col gap-4">

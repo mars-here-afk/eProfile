@@ -19,6 +19,7 @@ import { ProjectModal } from './components/ProjectModal';
 import { ResumeModal } from './components/ResumeModal';
 import { CookieSettingsModal } from './components/CookieSettingsModal';
 import { CustomCursor } from './components/CustomCursor';
+import { FallingPetals } from './components/FallingPetals';
 
 function prefersReducedMotion(): boolean {
   return (
@@ -154,13 +155,15 @@ export default function App() {
   }, [currentView]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface text-on-surface font-body">
+    <div className="relative min-h-screen flex flex-col bg-surface text-on-surface font-body">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-primary focus:text-on-primary focus:font-body focus:text-label-md focus:font-semibold"
       >
         Skip to main content
       </a>
+
+      <FallingPetals />
 
       <CustomCursor />
 
@@ -170,7 +173,7 @@ export default function App() {
         onNavigate={handleNavigate}
       />
 
-      <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+      <main id="main-content" tabIndex={-1} className="relative z-10 flex-1 focus:outline-none">
         {currentView === 'overview' && (
           <OverviewPage
             onOpenResume={() => setResumeOpen(true)}

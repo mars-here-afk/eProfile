@@ -342,7 +342,7 @@ export function OverviewPage({
       </section>
 
       {/* SCREEN 3: TECHNICAL SKILLS */}
-      <section id="skills" className="border-t border-outline-variant bg-surface-container-low">
+      <section id="skills" className="border-t border-outline-variant bg-surface-container-low/75">
         <div className="max-w-6xl mx-auto px-6 py-20 md:py-24 flex flex-col gap-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div className="flex flex-col gap-3 max-w-2xl">
@@ -633,7 +633,7 @@ export function OverviewPage({
       </section>
 
       {/* SCREEN 5: EXPERIENCE & LEADERSHIP (Hairline Editorial Rows) */}
-      <section id="experience" className="border-t border-outline-variant bg-surface-container-low">
+      <section id="experience" className="border-t border-outline-variant bg-surface-container-low/75">
         <div className="max-w-6xl mx-auto px-6 py-20 md:py-24 flex flex-col gap-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div className="flex flex-col gap-3 max-w-2xl">

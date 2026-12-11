@@ -109,7 +109,7 @@ export function CaseStudyPage({
       </section>
 
       {/* METADATA STRIP */}
-      <section className="border-t border-outline-variant bg-surface-container-low">
+      <section className="border-t border-outline-variant bg-surface-container-low/75">
         <div className="max-w-6xl mx-auto px-6 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
           <div className="flex flex-col gap-1">
             <span className="font-mono text-mono-sm uppercase text-on-surface-variant">
@@ -167,7 +167,7 @@ export function CaseStudyPage({
       </section>
 
       {/* ARCHITECTURE & KEY CONTRIBUTIONS */}
-      <section className="border-t border-outline-variant bg-surface-container-low">
+      <section className="border-t border-outline-variant bg-surface-container-low/75">
         <div className="max-w-6xl mx-auto px-6 py-20 md:py-24 flex flex-col gap-12">
           <div className="flex flex-col gap-3 max-w-2xl">
             <span className="font-mono text-mono-sm uppercase text-primary">
